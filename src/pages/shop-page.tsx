@@ -1,10 +1,10 @@
-import { fetchProducts } from '../api/products'
-import { useAsync } from '../api/use-async'
-import { ProductCard } from '../components/product-card'
-import { ErrorMessage, Loading } from '../components/status'
+import { fetchProducts } from "../api/products";
+import { useAsync } from "../api/use-async";
+import { ProductCard } from "../components/product-card";
+import { ErrorMessage, Loading } from "../components/status";
 
 export function ShopPage() {
-	const { data, loading, error } = useAsync(fetchProducts, 'all')
+	const { data, loading, error } = useAsync(fetchProducts, "all");
 
 	return (
 		<section>
@@ -19,5 +19,5 @@ export function ShopPage() {
 				</div>
 			)}
 		</section>
-	)
+	);
 }

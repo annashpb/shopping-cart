@@ -1,25 +1,25 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import { useCart } from '../context/cart-context'
-import { formatPrice } from '../format'
-import type { Product } from '../types'
-import { QuantityInput } from './quantity-input'
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { useCart } from "../context/cart-context";
+import { formatPrice } from "../format";
+import type { Product } from "../types";
+import { QuantityInput } from "./quantity-input";
 
 interface ProductCardProps {
-	product: Product
+	product: Product;
 }
 
 export function ProductCard({ product }: Readonly<ProductCardProps>) {
-	const { addItem } = useCart()
-	const [quantity, setQuantity] = useState(1)
-	const [justAdded, setJustAdded] = useState(false)
+	const { addItem } = useCart();
+	const [quantity, setQuantity] = useState(1);
+	const [justAdded, setJustAdded] = useState(false);
 
 	const handleAdd = () => {
-		addItem(product, quantity)
-		setQuantity(1)
-		setJustAdded(true)
-		window.setTimeout(() => setJustAdded(false), 1200)
-	}
+		addItem(product, quantity);
+		setQuantity(1);
+		setJustAdded(true);
+		window.setTimeout(() => setJustAdded(false), 1200);
+	};
 
 	return (
 		<article className="card">
@@ -38,12 +38,16 @@ export function ProductCard({ product }: Readonly<ProductCardProps>) {
 						onChange={setQuantity}
 						label={product.title}
 					/>
-					<button type="button" className="btn btn--primary" onClick={handleAdd}>
+					<button
+						type="button"
+						className="btn btn--primary"
+						onClick={handleAdd}
+					>
 						Add To Cart
 						{justAdded && <span aria-hidden="true"> ✓</span>}
 					</button>
 				</div>
 			</div>
 		</article>
-	)
+	);
 }

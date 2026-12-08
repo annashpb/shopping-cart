@@ -1,29 +1,41 @@
-import { useEffect, useRef } from 'react'
-import { useCart } from '../context/cart-context'
-import { formatPrice } from '../format'
-import { QuantityInput } from './quantity-input'
+import { useEffect, useRef } from "react";
+import { useCart } from "../context/cart-context";
+import { formatPrice } from "../format";
+import { QuantityInput } from "./quantity-input";
 
 export function CartModal() {
-	const { items, isOpen, closeCart, setQuantity, removeItem, totalPrice, totalCount } =
-		useCart()
-	const closeRef = useRef<HTMLButtonElement>(null)
+	const {
+		items,
+		isOpen,
+		closeCart,
+		setQuantity,
+		removeItem,
+		totalPrice,
+		totalCount,
+	} = useCart();
+	const closeRef = useRef<HTMLButtonElement>(null);
 
 	useEffect(() => {
-		if (!isOpen) return
-		closeRef.current?.focus()
-		const onKey = (e: KeyboardEvent) => e.key === 'Escape' && closeCart()
-		document.addEventListener('keydown', onKey)
-		return () => document.removeEventListener('keydown', onKey)
-	}, [isOpen, closeCart])
+		if (!isOpen) return;
+		closeRef.current?.focus();
+		const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeCart();
+		document.addEventListener("keydown", onKey);
+		return () => document.removeEventListener("keydown", onKey);
+	}, [isOpen, closeCart]);
 
-	if (!isOpen) return null
+	if (!isOpen) return null;
 
 	return (
 		<div
 			className="overlay"
 			onMouseDown={(e) => e.target === e.currentTarget && closeCart()}
 		>
-			<div className="modal" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+			<div
+				className="modal"
+				role="dialog"
+				aria-modal="true"
+				aria-labelledby="cart-title"
+			>
 				<header className="modal__header">
 					<h2 id="cart-title">Your cart ({totalCount})</h2>
 					<button
@@ -78,5 +90,5 @@ export function CartModal() {
 				</footer>
 			</div>
 		</div>
-	)
+	);
 }

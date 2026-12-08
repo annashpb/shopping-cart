@@ -1,17 +1,17 @@
 interface LoadingProps {
-	label?: string
+	label?: string;
 }
 
-export function Loading({ label = 'Loading…' }: Readonly<LoadingProps>) {
+export function Loading({ label = "Loading…" }: Readonly<LoadingProps>) {
 	return (
 		<p className="status" role="status">
 			{label}
 		</p>
-	)
+	);
 }
 
 interface ErrorMessageProps {
-	message: string
+	message: string;
 }
 
 export function ErrorMessage({ message }: Readonly<ErrorMessageProps>) {
@@ -19,5 +19,5 @@ export function ErrorMessage({ message }: Readonly<ErrorMessageProps>) {
 		<p className="status status--error" role="alert">
 			Could not load data: {message}
 		</p>
-	)
+	);
 }

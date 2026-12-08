@@ -1,13 +1,13 @@
-import { useState } from 'react'
-import { MAX_QUANTITY } from '../context/cart-context'
+import { useState } from "react";
+import { MAX_QUANTITY } from "../context/cart-context";
 
 interface QuantityInputProps {
-	value: number
-	onChange: (value: number) => void
+	value: number;
+	onChange: (value: number) => void;
 	/** Accessible name of the thing being counted, e.g. a product title. */
-	label: string
-	min?: number
-	max?: number
+	label: string;
+	min?: number;
+	max?: number;
 }
 
 export function QuantityInput({
@@ -19,20 +19,20 @@ export function QuantityInput({
 }: Readonly<QuantityInputProps>) {
 	// While the user is typing we show their raw text (so the field can be
 	// momentarily empty); on blur we fall back to the real value.
-	const [draft, setDraft] = useState<string | null>(null)
+	const [draft, setDraft] = useState<string | null>(null);
 
 	const commit = (n: number) => {
-		setDraft(null)
-		onChange(Math.min(max, Math.max(min, n)))
-	}
+		setDraft(null);
+		onChange(Math.min(max, Math.max(min, n)));
+	};
 
 	const handleChange = (raw: string) => {
-		setDraft(raw)
-		const n = Number(raw)
-		if (raw.trim() !== '' && Number.isInteger(n) && n >= min && n <= max) {
-			onChange(n)
+		setDraft(raw);
+		const n = Number(raw);
+		if (raw.trim() !== "" && Number.isInteger(n) && n >= min && n <= max) {
+			onChange(n);
 		}
-	}
+	};
 
 	return (
 		<div className="qty">
@@ -55,9 +55,11 @@ export function QuantityInput({
 				value={draft ?? value}
 				onChange={(e) => handleChange(e.target.value)}
 				onBlur={() => {
-					const n = Number(draft)
-					if (draft === null) return
-					commit(draft.trim() === '' || Number.isNaN(n) ? value : Math.round(n))
+					const n = Number(draft);
+					if (draft === null) return;
+					commit(
+						draft.trim() === "" || Number.isNaN(n) ? value : Math.round(n),
+					);
 				}}
 			/>
 			<button
@@ -70,5 +72,5 @@ export function QuantityInput({
 				+
 			</button>
 		</div>
-	)
+	);
 }
